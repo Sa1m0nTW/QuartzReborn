@@ -100,6 +100,9 @@ function Latency:UNIT_SPELLCAST_START(object, bar, unit)
 	self.hooks[object].UNIT_SPELLCAST_START(object, bar, unit)
 	
 	local startTime, endTime = bar.startTime, bar.endTime
+	if bar.spellID == 309016 then
+        return
+    end
 	if not sendTime or not endTime then return end
 	
 	timeDiff = GetTime() - sendTime
@@ -170,7 +173,7 @@ end
 
 function Latency:UNIT_SPELLCAST_DELAYED(object, bar, unit)
 	self.hooks[object].UNIT_SPELLCAST_DELAYED(object, bar, unit)
-
+	if bar.spellID == 309016 then return end
 	if db.lagembed and timeDiff then
 		local startTime = bar.startTime - timeDiff + db.lagpadding
 		bar.startTime = startTime
